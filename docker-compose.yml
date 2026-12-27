@@ -1,0 +1,10 @@
+services:
+  platform:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]  # this computer only: the app has no login
+    env_file: [{ path: .env, required: false }]
+    environment: { IPI_DATA_DIR: /data }
+    volumes: ["platform-data:/data"]
+    restart: unless-stopped
+volumes:
+  platform-data:
