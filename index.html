@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industrial Product Intelligence — AI Project Showcase</title>
+  <meta name="description" content="An AI-driven Industrial Product Intelligence platform for guided product selection, grounded technical Q&amp;A, industry mapping, and product comparison.">
+  <style>
+    :root {
+      --bg: #0b101b;
+      --bg-soft: #121a2b;
+      --surface: #162033;
+      --surface-2: #1c2942;
+      --border: #2a3a58;
+      --text: #e6edf7;
+      --muted: #9fb0cb;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #f87171;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 12% 0%, #162440 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 16, 27, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #06101f;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 56px 0 32px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .lead {
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 1.07rem;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #06101f;
+      border-color: transparent;
+    }
+
+    section { padding: 34px 0; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      letter-spacing: -0.015em;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(56, 189, 248, 0.35);
+      border-color: var(--accent);
+    }
+
+    .output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .b-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .b-warn { background: rgba(245, 158, 11, 0.16); color: #fde68a; }
+    .b-no { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
+    .b-info { background: rgba(56, 189, 248, 0.16); color: #bae6fd; }
+
+    .verdict-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .verdict {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .verdict-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .step-btn {
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .step-btn.active {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+    .step-btn small {
+      display: block;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+    .step-btn strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.96rem;
+    }
+
+    .module-pill {
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 26px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="brand-mark">IP</span>
+        <span>Industrial Product Intelligence</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#demo">Interactive Demo</a>
+        <a href="#principles">Trustworthy AI</a>
+        <a href="#capabilities">Capabilities</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview" class="hero">
+      <span class="pill">Individual AI &amp; Product Intelligence Project</span>
+      <h1>Industrial Product Intelligence</h1>
+      <p class="lead">
+        An intelligent product discovery and engineering decision assistant designed to organize technical product catalogs, connect products to real-world industries and applications, answer domain questions with verifiable evidence, and guide users to the right solution.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#demo">Try Interactive Preview</a>
+        <a class="btn" href="#capabilities">Explore Capabilities</a>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="section-head">
+        <h2>Interactive Product Intelligence Preview</h2>
+        <p>Explore how the platform assists engineers and technical buyers with transparent recommendations, grounded answers, and structured workflow stages.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Showcase tabs">
+        <button class="tab-btn active" type="button" data-tab="selector">Guided Product Selection</button>
+        <button class="tab-btn" type="button" data-tab="qa">Grounded Question Answering</button>
+        <button class="tab-btn" type="button" data-tab="workflow">Intelligence Workflow</button>
+      </div>
+
+      <div class="card panel active" id="tab-selector">
+        <h3>Application-Aware Selection Assistant</h3>
+        <p>Choose operating conditions to see how candidate product families are evaluated with clear reasoning—never guessing when a limit is exceeded.</p>
+        <div class="form-grid">
+          <div>
+            <label for="s-contact">Measurement Method</label>
+            <select id="s-contact">
+              <option value="either">Either contact or non-contact</option>
+              <option value="contact">Direct contact</option>
+              <option value="non_contact">Non-contact optical</option>
+            </select>
+          </div>
+          <div>
+            <label for="s-type">Target Environment</label>
+            <select id="s-type">
+              <option value="process_fluid">Process fluid</option>
+              <option value="surface">Surface monitoring</option>
+              <option value="moving_object">Moving object</option>
+              <option value="molten_material">Molten material</option>
+            </select>
+          </div>
+          <div>
+            <label for="s-tmax">Operating Temperature (°C)</label>
+            <input id="s-tmax" type="number" value="950" min="-200" max="3500">
+          </div>
+        </div>
+        <div id="selector-out" class="verdict-list"></div>
+      </div>
+
+      <div class="card panel" id="tab-qa">
+        <h3>Citation-First Knowledge Assistant</h3>
+        <p>Identifies the product topic and industrial context in a question, surfaces verified guidance, and declines unsupported claims instead of hallucinating.</p>
+        <div class="chip-row" aria-label="Example questions">
+          <button class="chip" type="button" data-q="Which infrared pyrometer fits steel rolling mills?">Pyrometer in steel</button>
+          <button class="chip" type="button" data-q="When should I use an RTD sensor vs thermocouple?">RTD vs thermocouple</button>
+          <button class="chip" type="button" data-q="What heater suits process fluid heating in oil and gas?">Heater for oil &amp; gas</button>
+          <button class="chip" type="button" data-q="Can a sensor predict stock market prices?">Unsupported question</button>
+        </div>
+        <label for="qa-input">Ask a product or industry question</label>
+        <input id="qa-input" type="text" value="Which infrared pyrometer fits steel rolling mills?">
+        <div id="qa-out" class="output"></div>
+      </div>
+
+      <div class="card panel" id="tab-workflow">
+        <h3>End-to-End Product Intelligence Lifecycle</h3>
+        <p style="margin-bottom:14px;">Select a stage to view how product knowledge moves from raw information to verified customer-ready guidance.</p>
+        <div class="flow">
+          <button class="step-btn active" type="button" data-step="0"><small>Step 1</small><strong>Collect &amp; Structure</strong></button>
+          <button class="step-btn" type="button" data-step="1"><small>Step 2</small><strong>Map &amp; Connect</strong></button>
+          <button class="step-btn" type="button" data-step="2"><small>Step 3</small><strong>Human Verification</strong></button>
+          <button class="step-btn" type="button" data-step="3"><small>Step 4</small><strong>Guided Discovery</strong></button>
+        </div>
+        <div id="step-out" class="output"></div>
+      </div>
+    </section>
+
+    <section id="principles">
+      <div class="section-head">
+        <h2>Trustworthy AI Design Principles</h2>
+        <p>Built around explainability, traceability, and human oversight for high-stakes industrial decisions.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Evidence-First Answers</h3>
+          <p>Every specification, application match, and knowledge response ties back to verifiable documentation instead of ungrounded generation.</p>
+        </div>
+        <div class="card">
+          <h3>Explicit Uncertainty</h3>
+          <p>When key parameters are missing or conflicting, the assistant highlights what needs verification rather than fabricating certainty.</p>
+        </div>
+        <div class="card">
+          <h3>Human-in-the-Loop</h3>
+          <p>Automated extraction assists review workflows, while final product approvals and specification sign-offs remain under human control.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="section-head">
+        <h2>Platform Capabilities</h2>
+        <p>Designed as a unified workspace covering discovery, analysis, selection, and customer-facing product finding.</p>
+      </div>
+      <div class="card">
+        <span class="module-pill">Executive overview</span>
+        <span class="module-pill">Product intelligence</span>
+        <span class="module-pill">Industry intelligence</span>
+        <span class="module-pill">Application intelligence</span>
+        <span class="module-pill">Product selector</span>
+        <span class="module-pill">Product comparison</span>
+        <span class="module-pill">Website audit</span>
+        <span class="module-pill">Competitor intelligence</span>
+        <span class="module-pill">Technical knowledge base</span>
+        <span class="module-pill">Opportunity intelligence</span>
+        <span class="module-pill">Data management</span>
+        <span class="module-pill">Reports and exports</span>
+        <span class="module-pill">Public product finder</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>Industrial Product Intelligence · AI Project Showcase</span>
+      <span>Explainable Selection · Source-Backed Knowledge · Human-Verified Intelligence</span>
+    </footer>
+  </main>
+
+  <script>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function runSelector() {
+      const contact = document.getElementById("s-contact").value;
+      const type = document.getElementById("s-type").value;
+      const hi = parseFloat(document.getElementById("s-tmax").value);
+
+      const results = [];
+
+      let tcState = "suitable";
+      const tcReasons = [];
+      if (contact === "non_contact") { tcState = "excluded"; tcReasons.push("Requires physical contact."); }
+      if (type === "moving_object") { tcState = "excluded"; tcReasons.push("Contact sensing is impractical for moving targets."); }
+      if (!Number.isNaN(hi) && hi > 2300) { tcState = "excluded"; tcReasons.push("Exceeds typical thermocouple operating limits."); }
+      else if (!Number.isNaN(hi) && hi > 1200 && tcState !== "excluded") { tcState = "verify"; tcReasons.push("High-temperature range requires specialized noble-metal or ceramic protection."); }
+      if (tcState === "suitable") tcReasons.push("Rugged, wide-range contact measurement for process environments.");
+      results.push({ name: "Thermocouples", state: tcState, reasons: tcReasons });
+
+      let rtdState = "suitable";
+      const rtdReasons = [];
+      if (contact === "non_contact") { rtdState = "excluded"; rtdReasons.push("Requires direct contact."); }
+      if (type === "moving_object") { rtdState = "excluded"; rtdReasons.push("Not suitable for moving targets."); }
+      if (type === "molten_material") { rtdState = "excluded"; rtdReasons.push("Not used directly in molten materials."); }
+      if (!Number.isNaN(hi) && hi > 850) { rtdState = "excluded"; rtdReasons.push("Above standard platinum RTD range."); }
+      if (rtdState === "suitable") rtdReasons.push("High stability and repeatability for moderate-temperature processes.");
+      results.push({ name: "RTD Sensors", state: rtdState, reasons: rtdReasons });
+
+      let irState = "suitable";
+      const irReasons = [];
+      if (contact === "contact") { irState = "excluded"; irReasons.push("Non-contact optical instrument; excluded by contact-only constraint."); }
+      if (type === "process_fluid" && irState !== "excluded") { irState = "verify"; irReasons.push("Measures surface or line-of-sight targets rather than enclosed fluid bulk."); }
+      if (irState === "suitable") irReasons.push("Fast non-contact sensing suited to moving, surface, or high-temperature targets.");
+      results.push({ name: "Infrared Pyrometers", state: irState, reasons: irReasons });
+
+      const badge = {
+        suitable: '<span class="badge b-ok">Suitable</span>',
+        verify: '<span class="badge b-warn">Verify Details</span>',
+        excluded: '<span class="badge b-no">Not Suited</span>'
+      };
+      document.getElementById("selector-out").innerHTML = results.map((r) =>
+        `<div class="verdict">
+          <div class="verdict-head"><strong>${r.name}</strong>${badge[r.state]}</div>
+          <p style="font-size:0.86rem;">${r.reasons.join(" ")}</p>
+        </div>`
+      ).join("");
+    }
+
+    ["s-contact", "s-type", "s-tmax"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", runSelector);
+      document.getElementById(id).addEventListener("input", runSelector);
+    });
+
+    const QA_TOPICS = [
+      { re: /\b(pyrometer|infrared)\b/i, topic: "Infrared Pyrometers", industry: "Steel & high-temperature manufacturing", text: "Recommended for fast non-contact temperature measurement on hot metal, rolling mills, glass, and kilns where contact probes cannot survive." },
+      { re: /\b(rtd|thermocouple)\b/i, topic: "Contact Sensors (RTD vs Thermocouple)", industry: "General industrial & process", text: "RTDs deliver higher accuracy and repeatability up to moderate process temperatures, whereas thermocouples cover much higher temperature ranges and harsher shock conditions." },
+      { re: /\b(heater|heating)\b/i, topic: "Industrial Process Heaters", industry: "Oil, gas & fluid processing", text: "Process heaters match medium, flow mode, and target temperature requirements while flagging thermal safety limits for engineering confirmation." }
+    ];
+
+    function runQA() {
+      const q = document.getElementById("qa-input").value.trim();
+      const match = QA_TOPICS.find((t) => t.re.test(q));
+      const out = document.getElementById("qa-out");
+      if (!match) {
+        out.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>No Verified Match Found</strong>
+            <span class="badge b-no">Refused Safely</span>
+          </div>
+          <p style="margin-top:8px;color:var(--muted);">No supporting engineering topic matches this query, so the assistant declines instead of generating an unsupported answer.</p>
+        `;
+        return;
+      }
+      out.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>Topic: ${match.topic}</strong>
+          <span class="badge b-info">${match.industry}</span>
+        </div>
+        <p style="margin-top:8px;color:var(--muted);">${match.text}</p>
+      `;
+    }
+
+    document.getElementById("qa-input").addEventListener("input", runQA);
+    document.querySelectorAll(".chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.getElementById("qa-input").value = c.dataset.q;
+        runQA();
+      });
+    });
+
+    const STEPS = [
+      { title: "Step 1 · Collect & Structure", badge: "Catalog Organization", desc: "Consolidates scattered product descriptions, datasheets, and application notes into uniform, searchable product profiles." },
+      { title: "Step 2 · Map & Connect", badge: "Industry Context", desc: "Links products to target industries, operating environments, and real-world use cases with visible supporting evidence." },
+      { title: "Step 3 · Human Verification", badge: "Quality Governance", desc: "Flags conflicting or incomplete details for expert review so only verified information reaches downstream tools." },
+      { title: "Step 4 · Guided Discovery", badge: "Decision Support", desc: "Delivers transparent product recommendations, side-by-side comparisons, and citation-backed answers for end users." }
+    ];
+
+    function showStep(idx) {
+      document.querySelectorAll(".step-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const s = STEPS[idx];
+      document.getElementById("step-out").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>${s.title}</strong>
+          <span class="badge b-info">${s.badge}</span>
+        </div>
+        <p style="margin-top:8px;color:var(--muted);">${s.desc}</p>
+      `;
+    }
+
+    document.querySelectorAll(".step-btn").forEach((b) =>
+      b.addEventListener("click", () => showStep(Number(b.dataset.step)))
+    );
+
+    runSelector();
+    runQA();
+    showStep(0);
+  </script>
+</body>
+</html>
